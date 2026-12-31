@@ -78,13 +78,17 @@ const sexIcon=g=>g=='Men'||g=='Women'?`<svg class="sex" viewBox="0 0 24 24" role
 const allIcon='<svg class="sex" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM15 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z"/></svg>';
 /* photo.webp, .jpg, .jpeg or .png: the first one found is shown */
 const img=(b,i,p)=>{const list=[...new Set([p.image=='photo.jpg'?'photo.webp':p.image,p.image,'photo.webp','photo.jpg','photo.jpeg','photo.png'])].map(f=>`products/${b.id}/${b.items[i]}/${f}`);
-return `<img class="shot" src="${list[0]}" data-next="${list.slice(1).join(',')}" alt="${t(p.name)}" onload="this.parentNode.classList.add('has')" onerror="const l=this.dataset.next.split(',');if(l[0]){this.dataset.next=l.slice(1).join(',');this.src=l[0]}else this.remove()">`};
+return `<img class="shot" src="${list[0]}" data-next="${list.slice(1).join(',')}" alt="${t(p.name)}" onload="this.parentNode.classList.add('has');this.parentNode.style.setProperty('--ph','url(&quot;'+this.src+'&quot;)')" onerror="const l=this.dataset.next.split(',');if(l[0]){this.dataset.next=l.slice(1).join(',');this.src=l[0]}else this.remove()">`};
 function open(b,i){
 const p=prod(b,i),ref=p.specs.reference||'on request';
 $('#modalContent').innerHTML=`<div class="modal-grid"><div class="modal-media"><div class="watch-disc"><span class="d-brand">${b.name}</span><span class="d-ref">${t(p.name)}</span><span class="d-ref">Ref. ${ref}</span></div>${img(b,i,p)}</div><div><div class="modal-brand">${b.name} • ${b.origin}</div><h2 class="modal-title">${t(p.name)}</h2><div class="modal-price">${p.price||'Price on Request'}</div><p class="modal-desc">${t(p.story)}</p><table class="spec-table">${Object.entries(C.labels).filter(([k])=>t(p.specs[k])).map(([k,l])=>`<tr><td>${l}</td><td>${t(p.specs[k])}</td></tr>`).join('')}</table><div class="modal-actions"><a class="btn-forest" target="_blank" rel="noopener" href="${So.whatsapp}?text=${encodeURIComponent('I would like to inquire about the '+b.name+' '+t(p.name)+' (Ref. '+ref+').')}">Inquire on WhatsApp</a><a class="btn-ink-outline" target="_blank" rel="noopener" href="${So.telegram}">Message on Telegram</a></div></div></div>`;
-modal(true);fit();
+modal(true);fit();requestAnimationFrame(fit);document.fonts.ready.then(fit);
 }
-function fit(){const s=$('.modal-sheet');s.style.zoom=1;const k=Math.min(1,(innerHeight-24)/s.offsetHeight);s.style.zoom=k}
+function fit(){
+const s=$('.modal-sheet'),side=innerWidth>600&&innerWidth>innerHeight;s.style.zoom=1;s.classList.toggle('wide',side);s.classList.toggle('stack',!side);
+if(side){const info=$('.modal-grid>div:last-child'),w=Math.min(innerHeight<=500?560:500,Math.round(innerWidth*.6));s.style.setProperty('--w',w+'px');
+s.style.setProperty('--m','0px');s.style.setProperty('--m',Math.max(info.offsetHeight,360*(innerHeight>500))+'px')}
+s.style.zoom=Math.min(1,(innerHeight-24)/s.offsetHeight,(innerWidth-16)/s.offsetWidth)}
 addEventListener('resize',()=>{if($('#watchModal').classList.contains('open'))fit()});
 function modal(v){const m=$('#watchModal');m.classList.toggle('open',v);m.setAttribute('aria-hidden',!v);document.body.style.overflow=v?'hidden':''}
 addEventListener('keydown',e=>{if(e.key=='Escape')modal(false);const x=e.target.closest&&e.target.closest('.watch-card');if(x&&(e.key=='Enter'||e.key==' ')){e.preventDefault();x.click()}});

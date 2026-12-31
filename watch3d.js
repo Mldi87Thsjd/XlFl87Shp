@@ -50,12 +50,12 @@ document.fonts.load('40px Display').then(()=>{paint(face.image.getContext('2d'))
 (function loop(t=0){requestAnimationFrame(loop);if(!on)return;
 const box=sec.getBoundingClientRect(),goal=Math.min(1,Math.max(0,-box.top/(box.height-innerHeight)));p+=(goal-p)*.07;
 const q=Math.max(0,(p-.1)/.86),tall=cam.aspect<.9,sm=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)},k=sm(p/.3);
-layers.forEach(([g,n,z])=>{const s=n>=2?1:n>0?2:n>=-2?3:4;g.position.z=z+n*1.15*sm((q*4-s+1)*1.5)});leather.opacity=Math.max(0,1-p*6);strap.visible=leather.opacity>0;
+layers.forEach(([g,n,z])=>{const s=n>=2?1:n>=-2?2:3;g.position.z=z+n*1.15*sm((q*3-s+1)*1.5)});leather.opacity=Math.max(0,1-p*6);strap.visible=leather.opacity>0;
 root.rotation.y=(tall?0:-1.15*k)-.4*(1-k)+mx*.3;root.rotation.x=(tall?-1.1*k:0)-.2+my*.22;root.rotation.z=.16*(1-k);
-cam.position.z=(tall?17:13)+sm(q*1.2)*(tall?10:10)*(tall?1:Math.max(1,1.55/cam.aspect));
+cam.position.z=(tall?(host.clientWidth>600?21:17):13)+sm(q*1.2)*(tall?10:10)*(tall?1:Math.max(1,1.55/cam.aspect));
 const d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60;
 ss.rotation.z=-s*Math.PI/30;mm.rotation.z=-m*Math.PI/30;hh.rotation.z=-(d.getHours()%12+m/60)*Math.PI/6;
 gears.forEach(([g,v])=>g.rotation.z=t/1000*v);bal.rotation.z=Math.sin(t/70)*1.4;rot.rotation.z=Math.sin(t/1700)*1.6+p*5;
 if(d.getDate()!=day){paint(face.image.getContext('2d'));face.needsUpdate=true}
-const now=p<.1?-1:Math.min(3,Math.floor(q*4));if(now!=step)onStep(step=now);R.render(S,cam)})();
+const now=p<.1?-1:Math.min(2,Math.floor(q*3));if(now!=step)onStep(step=now);R.render(S,cam)})();
 };

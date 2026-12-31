@@ -6,12 +6,8 @@ window.CONTENT={
    "A private gallery for collectors who prefer to look closely, one watch at a time."
   ],
   [
-   "Our eye",
-   "Every dial, hand and marker is examined under the loupe before a piece is accepted."
-  ],
-  [
-   "Our standard",
-   "Movements are checked by a watchmaker, and each watch is documented with its history."
+   "Our expertise",
+   "Every dial, hand and movement is examined by a watchmaker, and each watch is documented with its history."
   ],
   [
    "Your visit",
