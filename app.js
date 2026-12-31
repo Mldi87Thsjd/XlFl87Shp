@@ -6,7 +6,7 @@ const load=C.brands.flatMap(b=>b.items.map(s=>new Promise(done=>{const e=documen
 const line=`<svg class="line" viewBox="0 0 200 300" aria-hidden="true"><path d="M72 92L78 6h44l6 86M72 208l6 86h44l6-86"/><circle cx="100" cy="150" r="66"/><circle cx="100" cy="150" r="57"/><path d="M100 150L74 135M100 150l34-20M167 142h7v16h-7"/></svg>`;
 const prod=(b,i)=>P[`${b.id}/${b.items[i]}`]||{name:b.items[i],image:'photo.jpg',specs:{}};
 const pic=(b,i)=>`<span class="pic">${line}<img src="products/${b.id}/${b.items[i]}/${prod(b,i).image}" alt="${t(prod(b,i).name)}" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`;
-const V=C.visit,So=C.social,G=C.gallery,W=C.viewing;let house='all',query='';
+const V=C.visit,So=C.social,G=C.gallery,W=C.viewing;let house='all',sex='all',query='';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const head=(e,t,s)=>`<div class="head"><span class="eyebrow-tag">${e}</span><h2>${t}</h2><p>${s}</p></div>`;
 /* dark map; a tap opens the device's navigation apps */
@@ -24,19 +24,58 @@ $('#app').innerHTML=`<aside class="rail"><a class="mark" href="#top" aria-label=
 <div class="story" aria-live="polite"><article class="on"><h1>${C.hero.title}</h1><p>${C.hero.text}</p><a href="#collection">Go straight to the collection</a></article>${C.stages.map(([h,p])=>`<article><h2>${h}</h2><p>${p}</p></article>`).join('')}<div class="steps">${C.stages.map(()=>'<i></i>').join('')}</div></div></div></section>
 <section class="sec" id="collection">${head('The archive','Collection','Search by model, house, reference or metal, then open a watch to read its particulars.')}
 
-<div class="shop"><div class="side"><label class="find"><input id="q" type="search" placeholder="Search" aria-label="Search by model, house, reference or metal"><span id="count" aria-live="polite"></span></label><div class="index"><button data-b="all">All houses</button>${C.brands.map(x=>`<button data-b="${x.id}">${x.name}</button>`).join('')}</div></div><div><p id="about"></p><div id="grid"></div></div></div></section>
+<div class="shop"><div class="side"><label class="find"><input id="q" type="search" placeholder="Search" aria-label="Search by model, house, reference or metal"><span id="count" aria-live="polite"></span></label><div class="index houses" role="group" aria-label="Houses"><button data-b="all">All houses</button>${C.brands.map(x=>`<button data-b="${x.id}">${x.name}</button>`).join('')}</div></div><div><div class="bar"><div class="who" role="group" aria-label="For">${[['all','All'],['Women','Women'],['Men','Men']].map(([v,l])=>`<button data-g="${v}">${v=='all'?allIcon:sexIcon(v).replace('role="img"','aria-hidden="true"').replace(/<title>.*?<\/title>/,'')}<span>${l}</span><sup></sup></button>`).join('')}<i class="glide" aria-hidden="true"></i></div></div><p id="about"></p><div id="grid"></div></div></div></section>
 <section class="sec" id="house">${head(G.eyebrow,G.title,G.lead)}<p class="intro">${G.text}</p><div class="split"><div class="boxes pair">${G.points.map(([h,p])=>`<div class="box"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><div class="seal"><span class="eyebrow-tag">${G.seal[0]}</span><div class="ring"><strong>${G.seal[1]}</strong><span>${G.seal[2]}</span></div><blockquote>${G.quote}</blockquote><small>${G.meta}</small></div></div></section>
 <section class="sec" id="visit">${head(W.eyebrow,W.title,W.text)}<div class="boxes">${W.channels.map(c=>`<a href="${c.url}" target="_blank" rel="noopener" class="box contact-card"><span class="eyebrow-tag">${c.label}</span><h3>${c.name}</h3><p>${c.desc}</p><b>${c.handle} &rarr;</b></a>`).join('')}</div><div class="split visit"><div class="box"><h3>Address</h3><p>${V.address}</p><h3>Hours</h3><p>${V.hours}</p><h3>Direct</h3><p><a href="tel:${V.phone.replace(/ /g,'')}">${V.phone}</a><br><a href="mailto:${V.email}">${V.email}</a></p></div>${V.map?mapBox(V.map):''}</div></section></main>
 <footer><p class="logo">${C.name}</p><p>${C.footer.tagline}</p><p>${C.footer.note}<br>${C.footer.copyright}</p></footer>`;
 }
+/* narrow screens: swiping the houses selects whichever passes the middle */
+let swiping=false;
+function centre(){
+const c=$('.houses'),b=c&&$('[aria-pressed=true]',c);
+if(b&&c.scrollWidth>c.clientWidth)c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+const own=e=>{if(e.target.closest&&e.target.closest('.houses'))swiping=true};
+addEventListener('touchstart',own,{passive:true});
+addEventListener('wheel',own,{passive:true});
+addEventListener('click',e=>{if(e.target.closest('.houses'))swiping=false},true);
+addEventListener('scroll',e=>{
+const c=e.target;if(!swiping||!c.classList||!c.classList.contains('houses'))return;
+const mid=c.getBoundingClientRect().left+c.clientWidth*Math.max(0,Math.min(1,c.scrollLeft/(c.scrollWidth-c.clientWidth))),gap=x=>{const r=x.getBoundingClientRect();return Math.abs(r.left+r.width/2-mid)};
+const near=[...c.querySelectorAll('[data-b]')].reduce((a,x)=>gap(x)<gap(a)?x:a);
+if(near.dataset.b!=house){house=near.dataset.b;show();toFirst()}
+},true);
+addEventListener('resize',()=>{swiping=false;centre()});
+document.fonts&&document.fonts.ready.then(centre);
+/* after choosing a house or gender, go back up to the first watch */
+function toFirst(){
+const narrow=matchMedia('(max-width:850px) and (min-height:501px),(max-width:600px)').matches,side=$('.side');
+const d=$('.bar').parentElement.getBoundingClientRect().top-(parseFloat(getComputedStyle(side).top)||0)-(narrow?side.offsetHeight+8:0);
+if(d<0){const y=scrollY+d;requestAnimationFrame(()=>scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}))}
+}
+/* narrow screens: the gender selector freezes right under search and houses */
+function stick(){
+const side=$('.side');if(side)$('.shop').style.setProperty('--stick',(parseFloat(getComputedStyle(side).top)||0)+side.offsetHeight+'px');
+}
+addEventListener('resize',stick);
+document.fonts&&document.fonts.ready.then(stick);
 function show(){
-const list=C.brands.flatMap(b=>b.items.map((_,i)=>({b,i,p:prod(b,i)}))).filter(({b,p})=>(house=='all'||b.id==house)&&norm([b.name,t(p.name),p.specs.reference||'',t(p.specs.material)].join(' ')).includes(query));
+const found=C.brands.flatMap(b=>b.items.map((_,i)=>({b,i,p:prod(b,i)}))).filter(({b,p})=>(house=='all'||b.id==house)&&norm([b.name,t(p.name),p.specs.reference||'',t(p.specs.material)].join(' ')).includes(query));
+const list=found.filter(({p})=>sex=='all'||t(p.specs.gender)==sex);
+$$('[data-g]').forEach(x=>x.querySelector('sup').textContent=found.filter(({p})=>x.dataset.g=='all'||t(p.specs.gender)==x.dataset.g).length);
 const h=C.brands.find(x=>x.id==house);
 $('#about').textContent=h?h.about:'';
+$('#q').placeholder=h?`Search ${h.name}`:'Search all houses';
+$('#q').setAttribute('aria-label',$('#q').placeholder+', by model, reference or metal');
 $('#count').textContent=list.length;
 $$('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==house));
-$('#grid').innerHTML=list.map(({b,i,p})=>`<article class="watch-card" tabindex="0" role="button" data-h="${b.id}" data-i="${i}"><div class="watch-media"><span class="cert-badge">${t(p.specs.boxPapers)||'Documented'}</span><div class="watch-disc"><span class="d-brand">${b.name}</span><span class="d-ref">Ref. ${p.specs.reference||'on request'}</span></div>${img(b,i,p)}</div><div class="watch-info"><span class="w-brand">${b.name}</span><h3 class="w-name">${t(p.name)}</h3><div class="w-meta">${[p.specs.year,p.specs.material,p.specs.caseSize].map(t).filter(Boolean).join(' • ')}</div><div class="w-foot"><span class="w-price">${p.price||'Price on Request'}</span><span class="w-link">Inspect &rarr;</span></div></div></article>`).join('')||'<p class="none">Nothing matches. Try another model or reference.</p>';
+$$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g==sex));
+if(!swiping)centre();
+stick();
+$('#grid').innerHTML=list.map(({b,i,p})=>`<article class="watch-card" tabindex="0" role="button" data-h="${b.id}" data-i="${i}"><div class="watch-media"><div class="watch-disc"><span class="d-brand">${b.name}</span><span class="d-ref">Ref. ${p.specs.reference||'on request'}</span></div>${img(b,i,p)}</div><div class="watch-info"><span class="w-brand">${b.name}</span><h3 class="w-name">${t(p.name)}</h3><div class="w-meta">${[p.specs.year,p.specs.material,p.specs.caseSize].map(t).filter(Boolean).join(' • ')}</div><div class="w-tags">${t(p.specs.boxPapers)?'<span class="set-tag">Full Box &amp; Papers</span>':''}${sexIcon(t(p.specs.gender))}</div><div class="w-foot"><span class="w-price">${p.price||'Price on Request'}</span><span class="w-link">Inspect &rarr;</span></div></div></article>`).join('')||'<p class="none">Nothing matches. Try another model or reference.</p>';
 }
+const sexIcon=g=>g=='Men'||g=='Women'?`<svg class="sex" viewBox="0 0 24 24" role="img" aria-label="${g}"><title>${g}</title><path d="${g=='Men'?'M10 9a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11zM14 10.5L20 4.500M14.500 4H20v5.500':'M12 3a5.500 5.500 0 1 0 0 11a5.500 5.500 0 1 0 0-11zM12 14v7.500M8.500 18h7'}"/></svg>`:'';
+const allIcon='<svg class="sex" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM15 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z"/></svg>';
 const img=(b,i,p)=>`<img class="shot" src="products/${b.id}/${b.items[i]}/${p.image}" alt="${t(p.name)}" onerror="this.remove()">`;
 function open(b,i){
 const p=prod(b,i),ref=p.specs.reference||'on request';
@@ -48,7 +87,8 @@ addEventListener('resize',()=>{if($('#watchModal').classList.contains('open'))fi
 function modal(v){const m=$('#watchModal');m.classList.toggle('open',v);m.setAttribute('aria-hidden',!v);document.body.style.overflow=v?'hidden':''}
 addEventListener('keydown',e=>{if(e.key=='Escape')modal(false);const x=e.target.closest&&e.target.closest('.watch-card');if(x&&(e.key=='Enter'||e.key==' ')){e.preventDefault();x.click()}});
 addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
-if(x=q('[data-b]')){house=x.dataset.b;show()}
+if(x=q('[data-g]')){sex=x.dataset.g;show();toFirst()}
+else if(x=q('[data-b]')){house=x.dataset.b;show();toFirst()}
 else if(x=q('[data-i]'))open(C.brands.find(y=>y.id==x.dataset.h),+x.dataset.i);
 else if(q('#modalClose')||e.target.id=='watchModal')modal(false)});
 addEventListener('input',e=>{if(e.target.id=='q'){query=norm(e.target.value.trim());show()}});

@@ -21,7 +21,7 @@ window.CONTENT={
  "name": "VALORE",
  "hero": {
   "title": "Every second, considered",
-  "text": "Fine watches from eight great houses, shown privately.",
+  "text": "Fine watches from seven great houses, shown privately.",
   "cta": "Enter the vault"
  },
  "vault": {
@@ -42,11 +42,12 @@ window.CONTENT={
   "instagram": "https://instagram.com/yourgallery"
  },
  "footer": {
-  "tagline": "An independent horological gallery dedicated to museum-grade, certified timepieces from the world's top eight watch houses.",
+  "tagline": "An independent horological gallery dedicated to museum-grade, certified timepieces from the world's top seven watch houses.",
   "note": "Independent watch gallery. Not affiliated with any featured manufacturer.",
   "copyright": "© 2026 VALORE. All rights reserved."
  },
  "labels": {
+  "gender": "For",
   "reference": "Reference",
   "caseSize": "Case size",
   "material": "Case material",
@@ -54,114 +55,108 @@ window.CONTENT={
   "movement": "Movement",
   "powerReserve": "Power reserve",
   "waterResistance": "Water resistance",
-  "year": "Year",
+  "year": "Model year",
   "condition": "Condition",
   "boxPapers": "Box and papers"
  },
  "brands": [
   {
-   "id": "patek",
-   "name": "Patek Philippe",
-   "about": "Perpetual calendars, grand complications, and rare Nautilus & Aquanaut references.",
-   "items": [
-    "pp-5711",
-    "pp-5712",
-    "pp-5167a",
-    "pp-6119r",
-    "pp-5327r"
-   ],
-   "origin": "Geneva, Est. 1839"
-  },
-  {
    "id": "rolex",
    "name": "Rolex",
-   "about": "Chronometric icons built for permanence, led by Daytona, Submariner, and Day-Date.",
+   "about": "Oyster icons and the new Land-Dweller.",
    "items": [
-    "rlx-126500",
-    "rlx-126610",
-    "rlx-126710blro",
-    "rlx-228235",
-    "rlx-226659"
+    "rlx-127334",
+    "rlx-134300",
+    "rlx-126518ln",
+    "rlx-127234",
+    "rlx-278288rbr",
+    "rlx-276208"
    ],
    "origin": "Geneva, Est. 1905"
   },
   {
+   "id": "cartier",
+   "name": "Cartier",
+   "origin": "Paris, Est. 1847",
+   "items": [
+    "car-wsrd0020",
+    "car-wssa0083",
+    "car-wgsa0122",
+    "car-panthere-mini",
+    "car-baignoire-mini",
+    "car-wsrd0019"
+   ],
+   "about": "Shaped cases, from the Roadster to the Baignoire."
+  },
+  {
    "id": "ap",
    "name": "Audemars Piguet",
-   "about": "Independent Vallée de Joux mastery anchored by the legendary Royal Oak.",
+   "about": "The Royal Oak and Code 11.59.",
    "items": [
-    "ap-15510st",
-    "ap-16202st",
-    "ap-26420so",
-    "ap-26574st",
-    "ap-26393nr"
+    "ap-15513ba",
+    "ap-26674cd",
+    "ap-26396nb",
+    "ap-67630ba",
+    "ap-67630or",
+    "ap-26441or"
    ],
    "origin": "Le Brassus, Est. 1875"
   },
   {
-   "id": "vc",
-   "name": "Vacheron Constantin",
-   "about": "Over 265 years of uninterrupted Hallmark of Geneva haute horlogerie.",
+   "id": "patek",
+   "name": "Patek Philippe",
+   "about": "Calatrava, Twenty~4, Cubitus and complications.",
    "items": [
-    "vc-4520v",
-    "vc-222",
-    "vc-85180",
-    "vc-4010t",
-    "vc-4600e"
+    "pp-7128-1g",
+    "pp-7047g",
+    "pp-5328g",
+    "pp-7200-50g",
+    "pp-7340-1r",
+    "pp-7300-1200a"
    ],
-   "origin": "Geneva, Est. 1755"
-  },
-  {
-   "id": "lange",
-   "name": "A. Lange & Söhne",
-   "about": "German mechanical architecture featuring untreated silver plates and hand-engraved cocks.",
-   "items": [
-    "als-191032",
-    "als-405035",
-    "als-142025",
-    "als-205086",
-    "als-363179"
-   ],
-   "origin": "Glashütte, Est. 1845"
+   "origin": "Geneva, Est. 1839"
   },
   {
    "id": "rm",
    "name": "Richard Mille",
-   "about": "Ultralight aerospace composites engineered for extreme performance.",
+   "about": "Ultralight cases and skeleton movements.",
    "items": [
-    "rm-1103",
-    "rm-6702",
-    "rm-3503",
-    "rm-0701",
-    "rm-5003"
+    "rm-4301",
+    "rm-3303",
+    "rm-1602",
+    "rm-0701-cc",
+    "rm-0701-sn",
+    "rm-037"
    ],
    "origin": "Les Breuleux, Est. 2001"
   },
   {
-   "id": "jlc",
-   "name": "Jaeger-LeCoultre",
-   "about": "The Watchmaker's Watchmaker—creator of over 1,400 calibers and the Art Deco Reverso.",
+   "id": "vc",
+   "name": "Vacheron Constantin",
+   "about": "Overseas, Patrimony, Traditionnelle and Égérie.",
    "items": [
-    "jlc-reverso",
-    "jlc-mutmoon",
-    "jlc-polaris",
-    "jlc-duometre",
-    "jlc-geo"
+    "vc-2500v",
+    "vc-7930v",
+    "vc-85180",
+    "vc-8005f",
+    "vc-4600v",
+    "vc-trad-moon"
    ],
-   "origin": "Le Sentier, Est. 1833"
+   "origin": "Geneva, Est. 1755"
   },
   {
-   "id": "breguet",
-   "name": "Breguet",
-   "about": "Inventor of the tourbillon, Grand Feu enamel artistry, and blued steel hands.",
+   "id": "jlc",
+   "name": "Jaeger-LeCoultre",
+   "about": "Reverso and Master Control.",
    "items": [
-    "brg-5177",
-    "brg-5367",
-    "brg-5517",
-    "brg-2067",
-    "brg-8918"
+    "jlc-q4158120",
+    "jlc-q4178180",
+    "jlc-q3908410",
+    "jlc-q3288422",
+    "jlc-one-duetto",
+    "jlc-one-flowers"
    ],
-   "origin": "Paris / Vallée de Joux, Est. 1775"
+   "origin": "Le Sentier, Est. 1833"
   }
  ],
  "gallery": {
