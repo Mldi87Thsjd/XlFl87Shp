@@ -91,7 +91,7 @@ blockquote{font-size:1.3rem;margin-bottom:16px}
 footer{display:block;margin-right:var(--gap);margin-bottom:var(--gap);margin-left:calc(var(--rail) + var(--gap));padding:56px 4vw;border-radius:var(--r-lg);background:var(--forest);color:#d8d3c8;text-align:center}
 footer p{max-width:620px;margin:0 auto 14px}footer .logo{font-size:1.5rem;color:var(--ivory)}
 @media(max-width:1100px){.boxes{grid-template-columns:repeat(2,1fr)}.split,.visit{grid-template-columns:1fr}}
-@media(max-width:850px){:root{--rail:0px}.rail{inset:0 0 auto;width:auto;height:56px}.mark,.rail i,#today{display:none}.rail nav{writing-mode:initial;transform:none;flex-direction:row;gap:16px;font-size:.85rem}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){:root{--rail:0px}.rail{inset:0 0 auto;width:auto;height:56px}.mark,.rail i,#today{display:none}.rail nav{writing-mode:initial;transform:none;flex-direction:row;gap:16px;font-size:.85rem}
 .pin{grid-template-columns:1fr;grid-template-rows:55% 45%}#stage{height:100%}.story{padding:0 14px}.story article{padding:18px}.story h1,.story h2{font-size:1.9rem}
 .sec{margin:0 8px 8px;padding:56px 18px;scroll-margin-top:60px}footer{margin:0 8px 8px}
 .boxes,.pair,.two,.shop{grid-template-columns:1fr}.find{top:64px}.shop{gap:16px}.index{position:static;flex-direction:row;overflow-x:auto;gap:22px}.index button{white-space:nowrap}
@@ -110,12 +110,12 @@ main{position:relative}
 .find{position:static;width:100%;margin-bottom:10px;padding:8px 18px;box-shadow:none}
 .cert-badge{background:#22453b;color:#f5f1ea}
 /* zebra: green sections */
-#house,#visit{background:var(--forest);color:#f5f1ea}
-#house .head p,#visit .head p,#house .two p,#house .box p{color:#d5ddd8}
-#house .box,#visit .box{background:#ffffff0f;border-color:#d2a68a55}
-#house .eyebrow-tag,#house strong,#visit .eyebrow-tag,#house h3,#visit h3{color:#d2a68a}
+#house{background:var(--forest);color:#f5f1ea}
+#house .head p,#house .two p,#house .box p{color:#d5ddd8}
+#house .box{background:#ffffff0f;border-color:#d2a68a55}
+#house .eyebrow-tag,#house strong,#house h3{color:#d2a68a}
 #visit iframe{border-color:#d2a68a55}
-@media(max-width:850px){
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
 .rail{height:96px;flex-direction:column;gap:6px}.mark{display:block;position:static}.mark .em{display:none}.mark .lg{display:block;height:40px}
 .brand{display:none}main{padding-top:96px}
 #collection{padding-inline:14px}
@@ -131,12 +131,12 @@ main{position:relative}
 /* wordmark beside the rail emblem */
 .wordmark{position:absolute;z-index:4;top:18px;left:18px;height:46px;line-height:46px;font:400 1.7rem/46px Display,serif;letter-spacing:.22em;color:var(--forest)}
 /* card hover */
-#house .box,#philosophy .box,.seal{position:relative;overflow:hidden;isolation:isolate}
-#house .box::before,#philosophy .box::before,.seal::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#d2a68a40,#0000 70%)}
-#house .box::after,#philosophy .box::after,.seal::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
-#house .box:hover,#philosophy .box:hover,.seal:hover{transform:translateY(-8px);border-color:var(--rose);box-shadow:0 30px 40px -28px #0008}
-#house .box:hover::before,#philosophy .box:hover::before,.seal:hover::before{opacity:1}
-#house .box:hover::after,#philosophy .box:hover::after,.seal:hover::after{transform:none}
+#house .box,#visit .box,.seal{position:relative;overflow:hidden;isolation:isolate}
+#house .box::before,#visit .box::before,.seal::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#d2a68a40,#0000 70%)}
+#house .box::after,#visit .box::after,.seal::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+#house .box:hover,#visit .box:hover,.seal:hover{transform:translateY(-8px);border-color:var(--rose);box-shadow:0 30px 40px -28px #0008}
+#house .box:hover::before,#visit .box:hover::before,.seal:hover::before{opacity:1}
+#house .box:hover::after,#visit .box:hover::after,.seal:hover::after{transform:none}
 /* dark map */
 .map{position:relative;min-height:380px;border-radius:var(--r);overflow:hidden;border:1px solid #d2a68a55}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:invert(.92) hue-rotate(180deg) grayscale(.6) brightness(.9)}
@@ -145,7 +145,7 @@ main{position:relative}
 .apps{position:absolute;left:0;right:0;bottom:80px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;opacity:0;visibility:hidden;transform:translateY(12px);transition:.4s var(--ease)}
 .choose .apps{opacity:1;visibility:visible;transform:none}
 .apps a{padding:9px 20px;border-radius:30px;background:var(--ivory);color:var(--forest)}
-@media(max-width:850px){.wordmark{display:none}}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){.wordmark{display:none}}
 
 /* side navigation indicator */
 .rail nav{position:relative;z-index:1}
@@ -155,4 +155,44 @@ main{position:relative}
 .ind.show{opacity:1}
 .ind::before,.ind::after{content:"";position:absolute;left:calc(50% - 4px);width:8px;height:8px;rotate:45deg;background:linear-gradient(135deg,#fff1e2,#b47e60);box-shadow:0 0 8px #d2a68a}
 .ind::before{top:-4px}.ind::after{bottom:-4px}
-@media(max-width:850px){.ind::before,.ind::after{left:-4px;top:calc(50% - 4px);bottom:auto}.ind::after{left:auto;right:-4px}}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){.ind::before,.ind::after{left:-4px;top:calc(50% - 4px);bottom:auto}.ind::after{left:auto;right:-4px}}
+
+/* layout that cannot collide, on any screen or orientation */
+img,iframe,canvas{max-width:100%}
+.box,.seal,.head,.story article,.split>*,.boxes>*,.watch-card{min-width:0;overflow-wrap:anywhere}
+.intro{max-width:680px;margin:-16px 0 32px;color:#d5ddd8}
+#house .split .boxes{margin-top:0}
+#visit .split{margin-top:var(--gap)}
+.boxes.pair{grid-template-columns:1fr 1fr}
+.pin{padding-top:76px}
+#stage{position:relative;height:100%;min-height:0;overflow:hidden}
+#stage canvas{position:absolute;inset:0}
+.pin{grid-template-rows:minmax(0,1fr)}
+.story{min-height:0;align-content:center}
+.story h1{font-size:clamp(1.7rem,min(4.2vw,7.5vh),4.4rem)}
+.story h2{font-size:clamp(1.6rem,min(3.2vw,6.5vh),3rem)}
+.story article{padding:clamp(14px,3vh,34px)}
+.story p{font-size:clamp(.82rem,2.1vh,1rem);margin-top:1.4vh}
+.story a{margin-top:1.4vh}.steps{margin-top:1.6vh}
+#grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+@media(max-width:1100px){.boxes.pair{grid-template-columns:1fr 1fr}}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
+.rail{padding:6px 0}.rail nav{gap:26px;font-size:.76rem;white-space:nowrap}.rail nav a.on{letter-spacing:.02em}
+.pin{padding-top:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.story{padding:0 14px 14px}.boxes,.boxes.pair{grid-template-columns:minmax(0,1fr)}.intro{margin-top:-20px}}
+/* short landscape: phones turned sideways */
+@media(max-height:500px) and (min-width:601px){
+:root{--rail:52px}
+.mark,.wordmark{display:none}
+.rail nav{gap:22px;font-size:.72rem;white-space:nowrap}.rail nav a.on{letter-spacing:.02em}
+.ind{max-width:34px}
+.pin{padding-top:0;grid-template-columns:1.1fr 1fr}
+.story{padding:8px 16px 8px 0}.story h1{font-size:1.5rem}.story h2{font-size:1.4rem}
+.story article{padding:14px 18px}.story p{font-size:.8rem;line-height:1.5}.story .eyebrow-tag{display:none}
+.sec{padding:36px 24px}
+.shop{grid-template-columns:170px minmax(0,1fr);gap:14px}
+.side{top:8px;max-height:calc(100svh - 16px)}.index button{font-size:.95rem;padding:5px 0}
+.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modal-media .watch-disc{width:80%}}
+/* fixed tracking keeps the indicator frame clear of the letters */
+.rail nav a,.rail nav a.on{letter-spacing:.02em}

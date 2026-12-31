@@ -44,7 +44,7 @@ const rot=layer(-3,-.28),half=new T.Shape();half.absarc(0,0,1.7,Math.PI,Math.PI*
 const back=layer(-4,-.38);ring(back,1.75,.17,gold);disc(back,1.6,.02,new T.MeshStandardMaterial({color:0x9fb4d0,transparent:true,opacity:.12,roughness:0,metalness:1,depthWrite:false}));
 let mx=0,my=0,p=0,step=-1,on=true;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-const size=()=>{const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+const size=()=>{const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(host);size();
 new IntersectionObserver(e=>on=e[0].isIntersecting).observe(sec);
 document.fonts.load('40px Display').then(()=>{paint(face.image.getContext('2d'));face.needsUpdate=true});
 (function loop(t=0){requestAnimationFrame(loop);if(!on)return;
@@ -52,7 +52,7 @@ const box=sec.getBoundingClientRect(),goal=Math.min(1,Math.max(0,-box.top/(box.h
 const q=Math.max(0,(p-.1)/.86),tall=cam.aspect<.9,sm=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)},k=sm(p/.3);
 layers.forEach(([g,n,z])=>{const s=n>=2?1:n>0?2:n>=-2?3:4;g.position.z=z+n*1.15*sm((q*4-s+1)*1.5)});leather.opacity=Math.max(0,1-p*6);strap.visible=leather.opacity>0;
 root.rotation.y=(tall?0:-1.15*k)-.4*(1-k)+mx*.3;root.rotation.x=(tall?-1.1*k:0)-.2+my*.22;root.rotation.z=.16*(1-k);
-cam.position.z=(tall?17:13)+sm(q*1.2)*(tall?10:10);
+cam.position.z=(tall?17:13)+sm(q*1.2)*(tall?10:10)*(tall?1:Math.max(1,1.55/cam.aspect));
 const d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60;
 ss.rotation.z=-s*Math.PI/30;mm.rotation.z=-m*Math.PI/30;hh.rotation.z=-(d.getHours()%12+m/60)*Math.PI/6;
 gears.forEach(([g,v])=>g.rotation.z=t/1000*v);bal.rotation.z=Math.sin(t/70)*1.4;rot.rotation.z=Math.sin(t/1700)*1.6+p*5;

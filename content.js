@@ -1,8 +1,8 @@
-/* All site text. Map: visit.map (address or "lat,lng"). Products: products/<brand>/<id>/info.js */
+/* All site text. Map: visit.map ("lat,lng" or address). Products: products/<brand>/<id>/info.js */
 window.CONTENT={
  "stages": [
   [
-   "The maison",
+   "Our gallery",
    "A private gallery for collectors who prefer to look closely, one watch at a time."
   ],
   [
@@ -28,44 +28,7 @@ window.CONTENT={
   "title": "The vault",
   "hint": "Drag to turn. Select the front piece for its papers."
  },
- "about": {
-  "title": "About the maison",
-  "text": "We are a private gallery for collectors who value patience over display. Every watch is examined, documented and shown in person, one client at a time.",
-  "more": [
-   "Our collection is deliberately small. A watch earns its place through the condition of its case and dial, the health of its movement and the clarity of its history. Where any of these is in doubt, we decline it.",
-   "We also advise on building a collection: what to acquire first, what to wait for and how to care for a mechanical watch across generations."
-  ],
-  "points": [
-   [
-    "Examined",
-    "Case, dial, hands and movement are inspected before a piece enters the collection, and our findings are written down for you to read."
-   ],
-   [
-    "Documented",
-    "Papers, box and service records are laid out beside the watch, with anything missing stated plainly."
-   ],
-   [
-    "Private",
-    "Viewings are by appointment, unhurried, with one client in the salon at a time."
-   ]
-  ],
-  "facts": [
-   [
-    "8",
-    "Great houses"
-   ],
-   [
-    "40",
-    "References"
-   ],
-   [
-    "1:1",
-    "Private viewings"
-   ]
-  ]
- },
  "visit": {
-  "title": "Visit the salon",
   "address": "Zaferanieh, Tehran, Iran",
   "hours": "Monday to Saturday, 11:00 to 19:00, by appointment",
   "phone": "+00 000 000 000",
@@ -79,7 +42,7 @@ window.CONTENT={
   "instagram": "https://instagram.com/yourgallery"
  },
  "footer": {
-  "tagline": "An independent horological gallery dedicated to museum-grade, certified timepieces from the world's top eight maisons.",
+  "tagline": "An independent horological gallery dedicated to museum-grade, certified timepieces from the world's top eight watch houses.",
   "note": "Independent watch gallery. Not affiliated with any featured manufacturer.",
   "copyright": "© 2026 VALORE. All rights reserved."
  },
@@ -201,43 +164,41 @@ window.CONTENT={
    "origin": "Paris / Vallée de Joux, Est. 1775"
   }
  ],
- "philosophy": {
-  "eyebrow": "OUR PHILOSOPHY",
-  "title": "Discreet Curation for Serious Collectors.",
-  "paragraphs": [
-   "VALORE operates as a quiet sanctuary for connoisseurs seeking rare, investment-grade references with immaculate provenance. Unlike high-volume marketplaces, every watch in our archive is physically held, inspected, and photographed in-house.",
-   "Our independent Geneva-trained watchmakers perform a strict 42-point mechanical and archival verification before any piece is cleared for private offering."
+ "gallery": {
+  "eyebrow": "Who we are",
+  "title": "The Gallery",
+  "lead": "A private gallery for collectors who already have watches, and are looking for the right one.",
+  "text": "We keep the collection small. A watch is accepted for the condition of its case and dial, the health of its movement and the clarity of its history. If one of these is in doubt, we say no.",
+  "points": [
+   [
+    "Proven originality",
+    "Dial, hands, case and movement are studied together before a watch is offered."
+   ],
+   [
+    "Full history",
+    "Papers, box and service records are placed beside the watch. Anything missing is stated."
+   ],
+   [
+    "Total discretion",
+    "One client at a time. Your name and your collection stay private."
+   ],
+   [
+    "Long-term advice",
+    "What to acquire, what to wait for, and how to care for it over generations."
+   ]
   ],
-  "pillars": [
-   {
-    "title": "Archival Dossiers",
-    "desc": "Verified serial numbers, warranty cards, and extracts."
-   },
-   {
-    "title": "Macro Inspection",
-    "desc": "High-resolution video walkthroughs upon request."
-   },
-   {
-    "title": "Insured Transit",
-    "desc": "Global armored courier delivery with full coverage."
-   },
-   {
-    "title": "Private Salons",
-    "desc": "Confidential viewing appointments by reservation."
-   }
-  ],
-  "quote": "“True luxury is never loud—it resides in tolerances measured in microns and histories preserved across decades.”",
-  "meta": "HEAD HOROLOGIST • VALORE",
   "seal": [
    "AUTHENTICATION STANDARD",
    "42",
    "Point Audit"
-  ]
+  ],
+  "quote": "“True luxury is never loud—it resides in tolerances measured in microns and histories preserved across decades.”",
+  "meta": "HEAD HOROLOGIST • VALORE"
  },
- "contact": {
-  "eyebrow": "CONCIERGE",
-  "title": "Speak With a Specialist",
-  "subtitle": "Direct, confidential access via WhatsApp, Telegram, or Instagram for pricing, videos, and private allocations.",
+ "viewing": {
+  "eyebrow": "By appointment",
+  "title": "Private Viewing",
+  "text": "Name the watch you have in mind. We prepare it, its papers and a quiet table, at an hour that suits you.",
   "channels": [
    {
     "name": "WhatsApp",
