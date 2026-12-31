@@ -281,3 +281,26 @@ img,iframe,canvas{max-width:100%}
 }
 /* more air between the three header links on narrow screens */
 @media(max-width:850px) and (min-height:501px),(max-width:600px){.rail nav{gap:clamp(26px,8.5vw,44px)}}
+
+/* product photos: whole image, always square */
+.shot{object-fit:contain}
+.has .watch-disc{visibility:hidden}
+.modal-media{aspect-ratio:1;align-self:center}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
+.modal-media{height:auto;width:min(100%,38svh);justify-self:center}
+.modal-media .watch-disc{width:80%;height:auto;aspect-ratio:1}}
+/* upright tablets: watch above, card below */
+@media(orientation:portrait) and (min-width:601px){
+.pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.story{width:100%;max-width:640px;justify-self:center;padding:0 24px 28px}}
+/* phones: all text one step larger */
+@media(max-width:600px),(max-height:500px) and (max-width:950px){
+html{font-size:18px}body{font-size:1rem}
+.story p{font-size:.92rem}.spec-table td{font-size:.88rem}.spec-table td:first-child{font-size:.72rem}}
+@media(max-width:370px){.rail nav{gap:20px}}
+@media(max-width:600px){.modal-actions{flex-wrap:nowrap}.modal-actions a{flex:1;text-align:center;padding:9px 6px;font-size:.72rem}.modal-grid>div:last-child{padding:12px 14px}.modal-desc{display:none}.spec-table tr{padding:3px 0}}
+@media(max-width:370px){.who button{font-size:.95rem;gap:4px;padding-inline:2px}.who{width:100%;min-width:0}.who .sex{display:none}.bar,.shop>div,.side{min-width:0}}
+/* sideways phones: wider window, three spec columns, so text stays readable */
+@media(max-height:500px) and (min-width:601px){
+.modal-sheet{width:96vw}.modal-grid{grid-template-columns:1fr 2.4fr}.modal-grid>div:last-child{padding:14px 18px}
+.modal-desc{display:none}.spec-table tbody{grid-template-columns:repeat(3,1fr)}.spec-table tr{padding:3px 0}.modal-title{font-size:1.3rem}.modal-actions{margin-top:10px}.modal-actions a{padding:7px 16px}}
