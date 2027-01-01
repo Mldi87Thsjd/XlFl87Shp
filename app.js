@@ -19,7 +19,7 @@ addEventListener('click',e=>{const b=e.target.closest('button.go'),m=document.qu
 /* light that follows the mouse over the cards */
 addEventListener('pointermove',e=>{const b=e.target.closest('#house .box,#visit .box,.seal');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')});
 function render(){
-$('#app').innerHTML=`<aside class="rail"><a class="mark" href="#top" aria-label="${C.name}"><img class="em" src="images/emblem.svg" alt=""><img class="lg" src="images/logo-light.svg" alt="${C.name}"></a><nav><a href="#collection">Collection</a><a href="#house">The Gallery</a><a href="#visit">Private Viewing</a></nav><i></i></aside>
+$('#app').innerHTML=`<aside class="rail"><a class="mark" href="#top" aria-label="${C.name}"><img class="em" src="images/emblem.svg" alt=""><img class="lg" src="images/logo-light.svg" alt="${C.name}"><img class="nm" src="images/name-light.svg" alt=""></a><nav><a href="#collection">Collection</a><a href="#house">The Gallery</a><a href="#visit">Private Viewing</a></nav><i></i></aside>
 <main id="top"><a class="wordmark" href="#top">${C.name}</a><section id="anatomy"><div class="pin"><div id="stage" aria-hidden="true"></div>
 <div class="story" aria-live="polite"><article class="on"><h1>${C.hero.title}</h1><p>${C.hero.text}</p><a href="#collection">Go straight to the collection</a></article>${C.stages.map(([h,p])=>`<article><h2>${h}</h2><p>${p}</p></article>`).join('')}<div class="steps">${C.stages.map(()=>'<i></i>').join('')}</div></div></div></section>
 <section class="sec" id="collection">${head('The archive','Collection','Search by model, house, reference or metal, then open a watch to read its particulars.')}
@@ -112,7 +112,7 @@ document.querySelectorAll('.rail nav a').forEach(x=>{const on=x.getAttribute('hr
 const r=document.querySelector('.rail');if(!r)return;
 let m=r.querySelector('.ind');if(!m){m=document.createElement('b');m.className='ind';r.append(m)}
 const on=r.querySelector('a.on');m.classList.toggle('show',!!on);
-if(on){const p=r.getBoundingClientRect(),q=on.getBoundingClientRect(),d=getComputedStyle(r.querySelector('nav')).writingMode!='horizontal-tb',w=d?40:q.width+24,h=d?q.height+(innerHeight>500?34:14):34;
+if(on){const p=r.getBoundingClientRect(),q=on.getBoundingClientRect(),d=getComputedStyle(r.querySelector('nav')).writingMode!='horizontal-tb',w=d?40:q.width+24,h=d?q.height+(innerHeight>500?34:14):getComputedStyle(r.querySelector('nav')).flexDirection=='column'?q.height:34;
 Object.assign(m.style,{width:w+'px',height:h+'px',transform:`translate(${q.left+q.width/2-p.left-w/2}px,${q.top+q.height/2-p.top-h/2}px)`})}
 }
 addEventListener('scroll',spy,{passive:true});
