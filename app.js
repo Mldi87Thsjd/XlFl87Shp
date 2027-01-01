@@ -24,7 +24,7 @@ $('#app').innerHTML=`<aside class="rail"><a class="mark" href="#top" aria-label=
 <div class="story" aria-live="polite"><article class="on"><h1>${C.hero.title}</h1><p>${C.hero.text}</p><a href="#collection">Go straight to the collection</a></article>${C.stages.map(([h,p])=>`<article><h2>${h}</h2><p>${p}</p></article>`).join('')}<div class="steps">${C.stages.map(()=>'<i></i>').join('')}</div></div></div></section>
 <section class="sec" id="collection">${head('The archive','Collection','Search by model, house, reference or metal, then open a watch to read its particulars.')}
 
-<div class="shop"><div class="side"><label class="find"><input id="q" type="search" placeholder="Search" aria-label="Search by model, house, reference or metal"><span id="count" aria-live="polite"></span></label><div class="index houses" role="group" aria-label="Houses"><button data-b="all">All houses</button>${C.brands.map(x=>`<button data-b="${x.id}">${x.name}</button>`).join('')}</div></div><div><div class="bar"><div class="who" role="group" aria-label="For">${[['all','All'],['Women','Women'],['Men','Men']].map(([v,l])=>`<button data-g="${v}">${v=='all'?allIcon:sexIcon(v).replace('role="img"','aria-hidden="true"').replace(/<title>.*?<\/title>/,'')}<span>${l}</span><sup></sup></button>`).join('')}<i class="glide" aria-hidden="true"></i></div></div><p id="about"></p><div id="grid"></div></div></div></section>
+<div class="shop"><div class="side"><label class="find"><input id="q" type="search" placeholder="Search" aria-label="Search by any detail"><span id="count" aria-live="polite"></span></label><div class="index houses" role="group" aria-label="Houses"><button data-b="all">All houses</button>${C.brands.map(x=>`<button data-b="${x.id}">${x.name}</button>`).join('')}</div></div><div><div class="bar"><div class="who" role="group" aria-label="For">${[['all','All'],['Women','Women'],['Men','Men']].map(([v,l])=>`<button data-g="${v}">${v=='all'?allIcon:sexIcon(v).replace('role="img"','aria-hidden="true"').replace(/<title>.*?<\/title>/,'')}<span>${l}</span><sup></sup></button>`).join('')}<i class="glide" aria-hidden="true"></i></div></div><p id="about"></p><div id="grid"></div></div></div></section>
 <section class="sec" id="house">${head(G.eyebrow,G.title,G.lead)}<p class="intro">${G.text}</p><div class="split"><div class="boxes pair">${G.points.map(([h,p])=>`<div class="box"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><div class="seal"><span class="eyebrow-tag">${G.seal[0]}</span><div class="ring"><strong>${G.seal[1]}</strong><span>${G.seal[2]}</span></div><blockquote>${G.quote}</blockquote><small>${G.meta}</small></div></div></section>
 <section class="sec" id="visit">${head(W.eyebrow,W.title,W.text)}<div class="boxes">${W.channels.map(c=>`<a href="${c.url}" target="_blank" rel="noopener" class="box contact-card"><span class="eyebrow-tag">${c.label}</span><h3>${icon((/whatsapp|instagram|telegram/.exec((c.name+c.url).toLowerCase().replace(/wa\.me/,'whatsapp').replace(/t\.me\//,'telegram'))||[])[0])}${c.name}</h3><p>${c.desc}</p><b>${c.handle} &rarr;</b></a>`).join('')}</div><div class="split visit"><div class="box"><h3>${icon('address')}Address</h3><p>${V.address}</p><h3>${icon('hours')}Hours</h3><p>${V.hours}</p><h3>${icon('direct')}Direct</h3><p><a href="tel:${V.phone.replace(/ /g,'')}">${V.phone}</a><br><a href="mailto:${V.email}">${V.email}</a></p></div>${V.map?mapBox(V.map):''}</div></section></main>
 <footer><p class="logo">${C.name}</p><p>${C.footer.tagline}</p><p>${C.footer.note}<br>${C.footer.copyright}</p></footer>`;
@@ -59,14 +59,29 @@ const side=$('.side');if(side)$('.shop').style.setProperty('--stick',(parseFloat
 }
 addEventListener('resize',stick);
 document.fonts&&document.fonts.ready.then(stick);
+/* search reads everything in a watch's info box; every typed word must be found */
+const ALIAS={rolesor:'steel gold',rolesium:'steel platinum',oystersteel:'steel'};
+const FA={'استیل':'steel','طلا':'gold','پلاتین':'platinum','تیتانیوم':'titanium','سرامیک':'ceramic','الماس':'diamond','زنانه':'women','مردانه':'men','مشکی':'black','سفید':'white','آبی':'blue','سبز':'green','رولکس':'rolex','کارتیه':'cartier'};
+const FAn=Object.fromEntries(Object.entries(FA).map(([k,v])=>[norm(k),v]));
+const SEX={men:'men',man:'men',mens:'men',male:'men',gents:'men',women:'women',woman:'women',womens:'women',female:'women',ladies:'women',lady:'women'};
+const words=s=>norm(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/['’]/g,'').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+function matches(b,p){
+const vals=Object.entries(p.specs).filter(([k,v])=>k!='gender'&&t(v));
+const text=[b.name,b.origin,t(p.name),t(p.story),p.price||'',...vals.flatMap(([k,v])=>[C.labels[k]||'',t(v)])].join(' ');
+const have=words(text);have.push(...have.flatMap(w=>ALIAS[w]?ALIAS[w].split(' '):[]));
+const all=have.join(' ');
+return words(query).every(w=>{w=FAn[w]||w;
+if(SEX[w])return norm(t(p.specs.gender))==SEX[w];
+return have.some(h=>h.startsWith(w))||(w.length>3&&all.includes(w))});
+}
 function show(){
-const found=C.brands.flatMap(b=>b.items.map((_,i)=>({b,i,p:prod(b,i)}))).filter(({b,p})=>(house=='all'||b.id==house)&&norm([b.name,t(p.name),p.specs.reference||'',t(p.specs.material)].join(' ')).includes(query));
+const found=C.brands.flatMap(b=>b.items.map((_,i)=>({b,i,p:prod(b,i)}))).filter(({b,p})=>(house=='all'||b.id==house)&&matches(b,p));
 const list=found.filter(({p})=>sex=='all'||t(p.specs.gender)==sex);
 $$('[data-g]').forEach(x=>x.querySelector('sup').textContent=found.filter(({p})=>x.dataset.g=='all'||t(p.specs.gender)==x.dataset.g).length);
 const h=C.brands.find(x=>x.id==house);
 $('#about').textContent=h?h.about:'';
 $('#q').placeholder=h?`Search ${h.name}`:'Search all houses';
-$('#q').setAttribute('aria-label',$('#q').placeholder+', by model, reference or metal');
+$('#q').setAttribute('aria-label',$('#q').placeholder+', by any detail: model, year, material, dial');
 $('#count').textContent=list.length;
 $$('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==house));
 $$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g==sex));
