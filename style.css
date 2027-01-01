@@ -405,3 +405,10 @@ img,iframe,canvas{max-width:100%}
 .side .houses.index button[aria-pressed=true]{padding-inline:14px}
 .side .houses.index button[aria-pressed=true]::before{left:calc(50% - 3px);bottom:5px}
 }
+
+/* search scope tag, sitting on the top edge of the open box */
+.scope{display:none}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
+.side:has(#q:focus,#q:not(:placeholder-shown),.find-x:focus) .scope:not([hidden]){display:flex;align-items:center;gap:5px;grid-area:1/1/2/-1;align-self:start;justify-self:start;z-index:4;height:18px;margin:-8px 0 0 18px;padding:0 10px;border-radius:18px;background:var(--forest);border:1px solid #d2a68a88;color:#f3d9c4;font-size:.68rem;letter-spacing:.04em;line-height:1;white-space:nowrap;pointer-events:none}
+.scope .sex{width:11px;height:11px;margin:0;stroke:currentColor}
+}

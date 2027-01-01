@@ -116,6 +116,11 @@ g.addEventListener('click',e=>{fold(true);if(!e.detail)who.querySelector('[aria-
 who.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;mark(b);if(mq.matches){fold(false);if(!e.detail)g.focus({preventScroll:true})}});
 addEventListener('pointerdown',e=>{if(!who.contains(e.target))fold(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&side.classList.contains('gopen')){fold(false);g.focus({preventScroll:true})}});
+/* while searching, name the house and gender if a gender is chosen */
+const sc=document.createElement('span');sc.className='scope';sc.id='scope';sc.hidden=true;find.after(sc);q.setAttribute('aria-describedby','scope');
+const scope=()=>{const b=who.querySelector('[aria-pressed=true]');sc.hidden=!b||b.dataset.g=='all';if(sc.hidden)return;
+sc.innerHTML=b.querySelector('svg').outerHTML+'<span></span>';sc.lastChild.textContent=side.querySelector('.houses [aria-pressed=true]').textContent.trim()+' · '+b.querySelector('span').textContent};
+q.addEventListener('focus',scope);q.addEventListener('input',scope);
 const place=()=>{fold(false);mq.matches?side.prepend(g,who):(bar.append(who),g.remove());stick()};
 mq.addEventListener('change',place);place();
 /* keep the results in view while typing */
