@@ -19,7 +19,7 @@ addEventListener('click',e=>{const b=e.target.closest('button.go'),m=document.qu
 /* light that follows the mouse over the cards */
 addEventListener('pointermove',e=>{const b=e.target.closest('#house .box,#visit .box,.seal');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')});
 function render(){
-$('#app').innerHTML=`<aside class="rail"><a class="mark" href="#top" aria-label="${C.name}"><img class="em" src="images/emblem.svg" alt=""><img class="lg" src="images/logo-light.svg" alt="${C.name}"><img class="nm" src="images/name-light.svg" alt=""></a><nav><a href="#collection">Collection</a><a href="#house">The Gallery</a><a href="#visit">Private Viewing</a></nav><i></i></aside>
+$('#app').innerHTML=`<aside class="rail"><a class="mark" href="#top" aria-label="${C.name}"><img class="em" src="images/emblem.svg" alt=""><img class="lg" src="images/logo-light.svg" alt="${C.name}"></a><nav><a href="#collection">Collection</a><a href="#house">The Gallery</a><a href="#visit">Private Viewing</a></nav><i></i></aside>
 <main id="top"><a class="wordmark" href="#top">${C.name}</a><section id="anatomy"><div class="pin"><div id="stage" aria-hidden="true"></div>
 <div class="story" aria-live="polite"><article class="on"><h1>${C.hero.title}</h1><p>${C.hero.text}</p><a href="#collection">Go straight to the collection</a></article>${C.stages.map(([h,p])=>`<article><h2>${h}</h2><p>${p}</p></article>`).join('')}<div class="steps">${C.stages.map(()=>'<i></i>').join('')}</div></div></div></section>
 <section class="sec" id="collection">${head('The archive','Collection','Search by model, house, reference or metal, then open a watch to read its particulars.')}

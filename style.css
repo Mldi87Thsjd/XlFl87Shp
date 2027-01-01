@@ -318,16 +318,15 @@ img,iframe,canvas{max-width:100%}
 .modal-actions a{display:flex;align-items:center;justify-content:center;text-align:center}
 
 /* phone header: emblem over name on the left, links stacked on the right */
-.mark .nm{display:none}
 @media(max-width:850px) and (min-height:501px),(max-width:600px){
 .rail{flex-direction:row;justify-content:space-between;align-items:center;padding:0 20px 0 14px;box-shadow:inset 0 -1px 0 #d2a68a66}
 .rail .mark{display:flex;align-items:center;gap:10px}
 .rail .mark .lg{width:56px;height:56px;object-fit:cover;object-position:left}
-.rail .mark .nm{display:block;height:17px}
+.rail .mark::after{content:"";flex:none;width:111px;height:17px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22157%22%20height%3D%2224%22%20viewBox%3D%2274%2018%20157%2024%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23f5f1ea%22%20stroke-width%3D%221.8%22%20transform%3D%22translate%2876%2020%29%22%3E%3Cpath%20d%3D%22M0%200L9%2020L18%200M28%2020L37%200L46%2020M31.5%2013h11M57%200v20h13%22/%3E%3Cellipse%20cx%3D%2291%22%20cy%3D%2210%22%20rx%3D%2211%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M113%2020V0h8a5.5%205.5%200%200%201%200%2011h-8M121%2011l7%209M153%200h-13v20h13M140%2010h10%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .rail nav{flex-direction:column;align-items:flex-end;gap:1px;padding-left:22px;border-left:1px solid #d2a68a40}
 .rail nav a{display:block;line-height:28px}
 }
 @media(max-width:360px) and (min-height:501px){
-.rail .mark{gap:8px}.rail .mark .lg{width:48px;height:48px}.rail .mark .nm{height:15px}
+.rail .mark{gap:8px}.rail .mark .lg{width:48px;height:48px}.rail .mark::after{width:98px;height:15px}
 .rail nav{padding-left:16px}
 }
