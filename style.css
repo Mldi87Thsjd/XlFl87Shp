@@ -416,3 +416,7 @@ img,iframe,canvas{max-width:100%}
 /* iOS Safari draws its own magnifier inside type=search: keep only ours */
 .find input[type=search]{-webkit-appearance:none;appearance:none}
 .find input::-webkit-search-decoration,.find input::-webkit-search-results-button,.find input::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none;display:none}
+
+/* waiting to be revealed */
+.rv{opacity:0}
+@media print{.rv{opacity:1}}

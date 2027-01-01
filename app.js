@@ -143,7 +143,34 @@ q.addEventListener('input',()=>{if(mq.matches&&document.activeElement==q)request
 }
 /* line icons beside contact headings, one file each in assets/ */
 function icon(n){return n?`<img class="ico" src="assets/${n}.svg?v=45" alt="" width="24" height="24">`:''}
-Promise.all(load).then(()=>{render();compact();show();watch3d($('#stage'),$('#anatomy'),n=>{
+/* staged reveal for everything after the collection, once, as it scrolls into view */
+function reveal(){
+if(!window.IntersectionObserver||!Element.prototype.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const ease='cubic-bezier(.2,.7,.15,1)',panels=[...document.querySelectorAll('#house,#visit,footer')];
+const leaves=e=>[...e.children].flatMap(c=>c.matches('.split,.boxes,header,.head')?leaves(c):[c]);
+/* three different entrances: curtain (gallery), unfolding invitation (viewing), opening from the centre (footer) */
+const frames={
+house(e,panel,card){const r=getComputedStyle(e).borderRadius;
+if(panel)return[[{opacity:0,clipPath:`inset(14% 7% round ${r})`},{opacity:1,clipPath:`inset(0% 0% round ${r})`}],1100];
+if(e.matches('.seal'))return[[{opacity:0,rotate:'-14deg',scale:'.8'},{opacity:1,rotate:'0deg',scale:'1'}],1300];
+if(card)return[[{opacity:0,clipPath:`inset(100% 0 0 0 round ${r})`},{opacity:1,clipPath:`inset(0% 0 0 0 round ${r})`}],1000];
+return[[{opacity:0,translate:'-36px 0'},{opacity:1,translate:'0 0'}],900]},
+visit(e,panel,card){
+if(panel)return[[{opacity:0,translate:'0 70px'},{opacity:1,translate:'0 0'}],900];
+if(card)return[[{opacity:0,transform:'perspective(900px) rotateX(-55deg)',transformOrigin:'50% 0'},{opacity:1,transform:'perspective(900px) rotateX(0deg)',transformOrigin:'50% 0'}],1100];
+return[[{opacity:0,filter:'blur(8px)',scale:'1.04'},{opacity:1,filter:'blur(0px)',scale:'1'}],1000]},
+footer(e,panel){const r=getComputedStyle(e).borderRadius;
+if(panel)return[[{opacity:0,clipPath:`inset(0 50% round ${r})`},{opacity:1,clipPath:`inset(0 0% round ${r})`}],1200];
+return[[{opacity:0,letterSpacing:'.22em'},{opacity:1,letterSpacing:getComputedStyle(e).letterSpacing}],1100]}
+};
+const io=new IntersectionObserver(list=>{let n=0;list.filter(x=>x.isIntersecting).forEach(({target:e})=>{
+io.unobserve(e);e.classList.remove('rv');
+const panel=panels.includes(e),kind=(e.closest('#house,#visit,footer').id||'footer'),[k,duration]=frames[kind](e,panel,e.matches('.box,.seal,.map'));
+e.animate(k,{duration,delay:panel?0:(kind=='footer'?500:150)+n++*(kind=='house'?180:130),easing:ease,fill:'backwards'});
+})},{rootMargin:'0px 0px -40px 0px'});
+panels.flatMap(p=>[p,...leaves(p)]).forEach(e=>{e.classList.add('rv');io.observe(e)});
+}
+Promise.all(load).then(()=>{render();compact();show();reveal();watch3d($('#stage'),$('#anatomy'),n=>{
 $$('.story article').forEach((x,i)=>x.classList.toggle('on',i==n+1));$$('.steps i').forEach((x,i)=>x.classList.toggle('on',i<=n))})});
 })();
 /* highlight the current section in the side navigation */
