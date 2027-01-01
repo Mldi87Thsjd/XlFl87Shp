@@ -26,7 +26,7 @@ $('#app').innerHTML=`<aside class="rail"><a class="mark" href="#top" aria-label=
 
 <div class="shop"><div class="side"><label class="find"><input id="q" type="search" placeholder="Search" aria-label="Search by model, house, reference or metal"><span id="count" aria-live="polite"></span></label><div class="index houses" role="group" aria-label="Houses"><button data-b="all">All houses</button>${C.brands.map(x=>`<button data-b="${x.id}">${x.name}</button>`).join('')}</div></div><div><div class="bar"><div class="who" role="group" aria-label="For">${[['all','All'],['Women','Women'],['Men','Men']].map(([v,l])=>`<button data-g="${v}">${v=='all'?allIcon:sexIcon(v).replace('role="img"','aria-hidden="true"').replace(/<title>.*?<\/title>/,'')}<span>${l}</span><sup></sup></button>`).join('')}<i class="glide" aria-hidden="true"></i></div></div><p id="about"></p><div id="grid"></div></div></div></section>
 <section class="sec" id="house">${head(G.eyebrow,G.title,G.lead)}<p class="intro">${G.text}</p><div class="split"><div class="boxes pair">${G.points.map(([h,p])=>`<div class="box"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><div class="seal"><span class="eyebrow-tag">${G.seal[0]}</span><div class="ring"><strong>${G.seal[1]}</strong><span>${G.seal[2]}</span></div><blockquote>${G.quote}</blockquote><small>${G.meta}</small></div></div></section>
-<section class="sec" id="visit">${head(W.eyebrow,W.title,W.text)}<div class="boxes">${W.channels.map(c=>`<a href="${c.url}" target="_blank" rel="noopener" class="box contact-card"><span class="eyebrow-tag">${c.label}</span><h3>${c.name}</h3><p>${c.desc}</p><b>${c.handle} &rarr;</b></a>`).join('')}</div><div class="split visit"><div class="box"><h3>Address</h3><p>${V.address}</p><h3>Hours</h3><p>${V.hours}</p><h3>Direct</h3><p><a href="tel:${V.phone.replace(/ /g,'')}">${V.phone}</a><br><a href="mailto:${V.email}">${V.email}</a></p></div>${V.map?mapBox(V.map):''}</div></section></main>
+<section class="sec" id="visit">${head(W.eyebrow,W.title,W.text)}<div class="boxes">${W.channels.map(c=>`<a href="${c.url}" target="_blank" rel="noopener" class="box contact-card"><span class="eyebrow-tag">${c.label}</span><h3>${icon((/whatsapp|instagram|telegram/.exec((c.name+c.url).toLowerCase().replace(/wa\.me/,'whatsapp').replace(/t\.me\//,'telegram'))||[])[0])}${c.name}</h3><p>${c.desc}</p><b>${c.handle} &rarr;</b></a>`).join('')}</div><div class="split visit"><div class="box"><h3>${icon('address')}Address</h3><p>${V.address}</p><h3>${icon('hours')}Hours</h3><p>${V.hours}</p><h3>${icon('direct')}Direct</h3><p><a href="tel:${V.phone.replace(/ /g,'')}">${V.phone}</a><br><a href="mailto:${V.email}">${V.email}</a></p></div>${V.map?mapBox(V.map):''}</div></section></main>
 <footer><p class="logo">${C.name}</p><p>${C.footer.tagline}</p><p>${C.footer.note}<br>${C.footer.copyright}</p></footer>`;
 }
 /* narrow screens: swiping the houses selects whichever passes the middle */
@@ -100,7 +100,30 @@ else if(q('#modalClose')||e.target.id=='watchModal')modal(false)});
 addEventListener('input',e=>{if(e.target.id=='q'){query=norm(e.target.value.trim());show()}});
 addEventListener('pointermove',e=>{const c=e.target.closest('.item');$$('.item.tilt').forEach(o=>o!=c&&o.classList.remove('tilt'));if(!c||e.pointerType!='mouse')return;const r=c.getBoundingClientRect();c.classList.add('tilt');c.style.setProperty('--x',(e.clientX-r.left)/r.width);c.style.setProperty('--y',(e.clientY-r.top)/r.height)});
 addEventListener('scroll',()=>document.documentElement.style.setProperty('--read',scrollY/(document.body.scrollHeight-innerHeight)),{passive:true});
-Promise.all(load).then(()=>{render();show();watch3d($('#stage'),$('#anatomy'),n=>{
+/* phones: gender, search and houses share one compact sticky block */
+function compact(){
+const mq=matchMedia('(max-width:850px) and (min-height:501px),(max-width:600px)'),side=$('.side'),bar=$('.bar'),who=$('.who'),find=$('.find'),q=$('#q');
+const x=document.createElement('button');x.type='button';x.className='find-x';x.setAttribute('aria-label','Close search');find.after(x);
+x.addEventListener('pointerdown',e=>e.preventDefault());
+x.addEventListener('click',()=>{q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));q.blur();x.blur()});
+q.addEventListener('keydown',e=>{if(e.key=='Enter')q.blur();if(e.key=='Escape')x.click()});
+/* the gender filter folds into a single icon tab */
+const g=document.createElement('button');g.type='button';g.className='who-t';who.id='who';g.setAttribute('aria-controls','who');
+const mark=b=>{g.innerHTML=b.querySelector('svg').outerHTML;g.classList.toggle('set',b.dataset.g!='all');g.setAttribute('aria-label','Filter by: '+b.querySelector('span').textContent)};
+const fold=open=>{side.classList.toggle('gopen',open);g.setAttribute('aria-expanded',open)};
+mark(who.querySelector('[data-g=all]'));fold(false);
+g.addEventListener('click',e=>{fold(true);if(!e.detail)who.querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+who.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;mark(b);if(mq.matches){fold(false);if(!e.detail)g.focus({preventScroll:true})}});
+addEventListener('pointerdown',e=>{if(!who.contains(e.target))fold(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&side.classList.contains('gopen')){fold(false);g.focus({preventScroll:true})}});
+const place=()=>{fold(false);mq.matches?side.prepend(g,who):(bar.append(who),g.remove());stick()};
+mq.addEventListener('change',place);place();
+/* keep the results in view while typing */
+q.addEventListener('input',()=>{if(mq.matches&&document.activeElement==q)requestAnimationFrame(toFirst)});
+}
+/* line icons beside contact headings, one file each in assets/ */
+function icon(n){return n?`<img class="ico" src="assets/${n}.svg?v=45" alt="" width="24" height="24">`:''}
+Promise.all(load).then(()=>{render();compact();show();watch3d($('#stage'),$('#anatomy'),n=>{
 $$('.story article').forEach((x,i)=>x.classList.toggle('on',i==n+1));$$('.steps i').forEach((x,i)=>x.classList.toggle('on',i<=n))})});
 })();
 /* highlight the current section in the side navigation */

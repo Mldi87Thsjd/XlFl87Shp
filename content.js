@@ -27,15 +27,15 @@ window.CONTENT={
  "visit": {
   "address": "Zaferanieh, Tehran, Iran",
   "hours": "Monday to Saturday, 11:00 to 19:00, by appointment",
-  "phone": "+00 000 000 000",
-  "email": "info@example.com",
+  "phone": "+98 912 570 8694",
+  "email": "Milad.Tahajody@gmail.com",
   "map": "35.8050,51.4170"
  },
  "social": {
   "title": "Speak with us",
-  "whatsapp": "https://wa.me/000000000000",
-  "telegram": "https://t.me/yourgallery",
-  "instagram": "https://instagram.com/yourgallery"
+  "whatsapp": "https://wa.me/989125708694",
+  "telegram": "https://t.me/Milad_Tahajody",
+  "instagram": "https://instagram.com/Milad_Tahajody"
  },
  "footer": {
   "tagline": "An independent horological gallery dedicated to museum-grade, certified timepieces from the world's top seven watch houses.",
@@ -195,22 +195,22 @@ window.CONTENT={
     "name": "WhatsApp",
     "label": "Direct Desk",
     "desc": "Instant live videos, condition reports, and private viewing bookings.",
-    "handle": "+00 000 000 000",
-    "url": "https://wa.me/000000000000"
+    "handle": "+98 912 570 8694",
+    "url": "https://wa.me/989125708694"
    },
    {
     "name": "Telegram",
     "label": "Off-Market Channel",
     "desc": "First access to newly authenticated vault arrivals and rare allocations.",
-    "handle": "@yourgallery",
-    "url": "https://t.me/yourgallery"
+    "handle": "@Milad_Tahajody",
+    "url": "https://t.me/Milad_Tahajody"
    },
    {
     "name": "Instagram",
     "label": "Journal",
     "desc": "Daily macro studies, provenance stories, and editorial photography.",
-    "handle": "@yourgallery",
-    "url": "https://instagram.com/yourgallery"
+    "handle": "@Milad_Tahajody",
+    "url": "https://instagram.com/Milad_Tahajody"
    }
   ]
  }

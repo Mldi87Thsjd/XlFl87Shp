@@ -330,3 +330,78 @@ img,iframe,canvas{max-width:100%}
 .rail .mark{gap:8px}.rail .mark .lg{width:48px;height:48px}.rail .mark::after{width:98px;height:15px}
 .rail nav{padding-left:16px}
 }
+
+/* phones: one row of gender tab, houses and search */
+.find-x,.who-t{display:none}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
+.bar{display:none}
+.side{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:48px;column-gap:6px;padding:8px 0;overflow:visible}
+.side .who-t{display:grid;place-items:center;grid-area:1/1;position:relative;width:50px;height:48px;margin-left:-14px;padding:0;border-radius:0 16px 16px 0;background:linear-gradient(160deg,#1d3a32,var(--forest) 60%);border:1px solid var(--soft);border-left:0;color:#f3d9c4;box-shadow:inset 0 0 0 3px var(--forest),inset 0 0 0 4px #d2a68a55}
+.side .who-t .sex{width:21px;height:21px;margin:0;stroke:currentColor}
+.side .who-t.set::after{content:"";position:absolute;right:8px;top:8px;width:6px;height:6px;rotate:45deg;background:var(--rose)}
+.side .who{grid-area:1/1/2/-1;order:0;z-index:3;width:100%;height:48px;margin:0;padding:4px;visibility:hidden;clip-path:inset(0 100% 0 0 round 60px);transition:clip-path .45s var(--ease),visibility 0s .45s}
+.side.gopen .who{visibility:visible;clip-path:inset(-30px round 0);transition:clip-path .45s var(--ease)}
+.side.gopen :is(.who-t,.houses,.find){visibility:hidden}
+.side .who button{min-width:0;height:40px;padding:0 2px;gap:5px;font-size:1rem}
+.side .who .sex{width:14px;height:14px}
+.side .who sup{font-size:.6rem}
+.side .glide{top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3)}
+.side .index.houses{grid-area:1/2;margin:0;min-width:0;gap:2px;padding-inline:6px;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 14px),#0000);mask-image:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 14px),#0000)}
+.side .houses button{height:48px;padding:0 10px;font-size:1.02rem}
+.side .houses button[aria-pressed=true]{padding-inline:10px}
+.side .houses button[aria-pressed=true]::before{height:3px}
+.side .find{grid-area:1/3;position:relative;top:0;justify-self:end;z-index:2;width:48px;height:48px;margin:0;padding:0;border-radius:48px;background:var(--white);border:1px solid var(--line);box-shadow:0 8px 18px -12px var(--forest);transition:width .45s var(--ease)}
+.side .find::before{content:"";position:absolute;left:15px;top:15px;width:16px;height:16px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23122620' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='6.8' cy='6.8' r='5'/%3E%3Cpath d='M10.6 10.6L14.6 14.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.side .find input{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;border:0;background:none;font-size:16px;border-radius:inherit}
+.side .find input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.side .find #count{display:none}
+.side .find:focus-within{outline:2px solid var(--rose);outline-offset:1px}
+.side:has(#q:focus,#q:not(:placeholder-shown),.find-x:focus) .find{grid-column:1/-1;width:100%}
+.side:has(#q:focus,#q:not(:placeholder-shown),.find-x:focus) .find::before{left:16px}
+.side:has(#q:focus,#q:not(:placeholder-shown),.find-x:focus) .find input{opacity:1;padding:0 84px 0 42px;color:var(--forest);outline:0}
+.side:has(#q:focus,#q:not(:placeholder-shown),.find-x:focus) .find #count{display:block;position:absolute;right:52px;top:50%;translate:0 -50%;pointer-events:none}
+.side:has(#q:focus,#q:not(:placeholder-shown),.find-x:focus) :is(.who-t,.houses){visibility:hidden}
+.side:has(#q:focus,#q:not(:placeholder-shown),.find-x:focus) .find-x{display:block;grid-area:1/3;justify-self:end;z-index:3;width:48px;height:48px;padding:0;line-height:40px;font-size:1.5rem;color:var(--forest)}
+}
+@media(max-width:359px) and (min-height:501px){.side .who .sex{display:none}}
+
+/* phones: links sit further from the edge; search is a wall tab mirroring the gender tab */
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
+.rail{padding-right:32px}
+.side .find{width:50px;margin-right:-14px;border-radius:16px 0 0 16px;border-color:var(--soft);border-right-color:transparent;box-shadow:inset 0 0 0 3px var(--white),inset 0 0 0 4px #d2a68a66,0 8px 18px -12px var(--forest)}
+.side .find::before{left:17px}
+.side:has(#q:focus,#q:not(:placeholder-shown),.find-x:focus) .find{width:100%;margin-right:0;border-radius:16px;border-right-color:var(--soft)}
+}
+
+/* one drawn clear icon for both layouts: thin cross in a soft ring */
+:root{--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23d2a68a' fill-opacity='.16' stroke='%23b47e60' stroke-opacity='.55'/%3E%3Cpath d='M8.5 8.5l7 7m0-7l-7 7' stroke='%23122620' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0 0 0 6px;background:var(--x) center/contain no-repeat;cursor:pointer}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
+.side .find input::-webkit-search-cancel-button{display:none}
+.side .find-x{align-self:center;font-size:0;background:var(--x) center/26px no-repeat}
+}
+
+/* contact icons */
+#visit h3:has(.ico){display:flex;align-items:center;gap:10px}
+.ico{flex:none;width:24px;height:24px}
+
+/* houses indicator: one small rose diamond, no fills or rules */
+.side .houses.index button,.side .houses.index button:hover,.side .houses.index button[aria-pressed=true]{border:0;background:none}
+.side .houses.index button{padding-inline:0;transition:color .35s,padding .45s var(--ease)}
+.side .houses.index button:hover{padding-inline-start:8px}
+.side .houses.index button[aria-pressed=true]{padding-inline-start:22px}
+.side .houses.index button::before{content:"";position:absolute;inset:auto;left:4px;top:calc(50% - 3.5px);width:7px;height:7px;border-radius:0;rotate:45deg;scale:0;background:linear-gradient(135deg,#d2a68a,#9c6a4c);transition:scale .45s var(--ease)}
+.side .houses.index button[aria-pressed=true]::before{scale:1}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
+.side .houses.index button,.side .houses.index button:hover,.side .houses.index button[aria-pressed=true]{padding-inline:10px}
+.side .houses.index button::before,.side .houses.index button[aria-pressed=true]::before{left:calc(50% - 3px);top:auto;bottom:4px;width:6px;height:6px}
+}
+/* a whisper of rose behind the chosen house */
+.side .houses.index button{border-radius:14px;transition:color .35s,padding .45s var(--ease),background-color .45s}
+.side .houses.index button[aria-pressed=true],.side .houses.index button[aria-pressed=true]:hover{background-color:#d2a68a1f}
+.side .houses.index button[aria-pressed=true]::before{left:10px}
+.side .houses.index button[aria-pressed=true]{padding-inline-start:28px}
+@media(max-width:850px) and (min-height:501px),(max-width:600px){
+.side .houses.index button[aria-pressed=true]{padding-inline:14px}
+.side .houses.index button[aria-pressed=true]::before{left:calc(50% - 3px);bottom:5px}
+}
